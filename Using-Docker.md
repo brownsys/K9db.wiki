@@ -1,5 +1,3 @@
-### Docker container
-
 You will need to install Docker on your machine. You then need to build the
 docker container image. This step may take anywhere between 5-30 minutes,
 depending on your system and internet connection.
