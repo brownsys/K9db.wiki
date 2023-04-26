@@ -3,6 +3,8 @@
     * [Using Docker](./Requirements%3A-Using-Docker)
     * [Ubuntu and similar distros](./Requirements%3A-Ubuntu-and-similar-distros)
   * [Building, Testing, and Running](./Building,-Testing,-and-Running)
+  * [Tutorial](./Tutorial)
+    * [Basic Operations](./Basic-Operations)
   * [Limitations and Known Issues](./Limitations-and-Known-Issues)
 
 
