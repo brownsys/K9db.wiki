@@ -7,7 +7,12 @@
   "rules": {
     "exclude": [],
     "order": [
-      "Home.md"
+      "Home.md",
+      "Requirements.md",
+      "Requirements:-Using-Docker.md",
+      "Requirements:-Ubuntu-and-similar-distros.md",
+      "Building,-Testing,-and-Running.md",
+      "Limitations-and-Known-Issues.md"
     ]
   },
   "separator": ":-",
