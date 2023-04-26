@@ -310,6 +310,7 @@ GDPR FORGET students 1;
 ```
 
 We can validate that Jerry's data was indeed deleted, including data in the cache.
+```sql
 SELECT * FROM students;
 +------+-------+
 | ID   | name  |
