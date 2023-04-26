@@ -37,7 +37,7 @@ Whenever K9db is started, it will look at the database path and name to identify
 
 # Connecting to K9db server from the command line
 
-You can connect to a running K9db server using any MySQL-compatible command line client. We recommend using MariaDB's client, which comes in our provided Docker container.
+You can connect to a running K9db server using any MySQL-compatible command line client. We recommend using MariaDB's client, which comes in our provided Docker container. After you run a K9db server as above, *open a new terminal* and connect to the server as below.
 ```bash
 mariadb -P10001
 > # now connected to K9db server running at port 10001
