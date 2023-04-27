@@ -14,15 +14,15 @@ Let's look at an application scenario corresponding to a medical application. Sp
 In this application, we have two kinds of data subjects: users, and doctors. We can express this by creating two data subject tables, one for each kind.
 ```sql
 CREATE DATA_SUBJECT TABLE doctors (
-  id int,
+  ID int,
   name text,
-  PRIMARY KEY(id)
+  PRIMARY KEY(ID)
 );
 
 CREATE DATA_SUBJECT TABLE patients (
-  id int,
+  ID int,
   name text,
-  PRIMARY KEY(id)
+  PRIMARY KEY(ID)
 );
 ```
 
@@ -33,15 +33,15 @@ At the same time, the doctor requesting deletion of their data should have no af
 Thus, this is a scenario where the patient has both access and deletion rights, and thus is *the* owner of the data, while the doctor only has access rights. We can express this to K9db as below.
 ```sql
 CREATE TABLE chat (
-  id int,
+  ID int,
   patient_id int,
   doctor_id int,
   message text,
-  PRIMARY KEY(id),
+  PRIMARY KEY(ID),
   -- Patient is the sole OWNER.
-  FOREIGN KEY (patient_id) OWNED_BY patients(id),
+  FOREIGN KEY (patient_id) OWNED_BY patients(ID),
   -- Doctor only has access
-  FOREIGN KEY (doctor_id) ACCESSED_BY doctors(id)
+  FOREIGN KEY (doctor_id) ACCESSED_BY doctors(ID)
 );
 ```
 
@@ -65,14 +65,14 @@ When Carl requests a copy of his data, he should see the messages he exchanged w
 -- Doctors see the chat
 GDPR GET doctors 10;
 +------+------+
-| id   | name |
+| ID   | name |
 +------+------+
 |   10 | Carl |
 +------+------+
 1 row in set (0.000 sec)
 
 +------+------------+-----------+---------+
-| id   | patient_id | doctor_id | message |
+| ID   | patient_id | doctor_id | message |
 +------+------------+-----------+---------+
 |    1 |          1 |        10 | Msg (1) |
 |    3 |          2 |        10 | Msg (3) |
@@ -88,7 +88,7 @@ GDPR FORGET doctors 10;
 
 SELECT * FROM chat;
 +------+------------+-----------+---------+
-| id   | patient_id | doctor_id | message |
+| ID   | patient_id | doctor_id | message |
 +------+------------+-----------+---------+
 |    5 |          2 |        20 | Msg (5) |
 |    3 |          2 |        10 | Msg (3) |
@@ -106,7 +106,7 @@ GDPR FORGET patients 1;
 
 SELECT * FROM chat;
 +------+------------+-----------+---------+
-| id   | patient_id | doctor_id | message |
+| ID   | patient_id | doctor_id | message |
 +------+------------+-----------+---------+
 |    5 |          2 |        20 | Msg (5) |
 |    3 |          2 |        10 | Msg (3) |
@@ -123,13 +123,13 @@ While the above policy is reasonable at a high level, it has a few problematic i
 We can address these issues with anonymization, both for when data subject requests deletion, e.g. for (3), and when they request access, e.g. for (1) and (2).
 ```sql
 CREATE TABLE chat (
-  id int,
+  ID int,
   patient_id int,
   doctor_id int,
   message text,
-  PRIMARY KEY(id),
-  FOREIGN KEY (patient_id) OWNED_BY patients(id),
-  FOREIGN KEY (doctor_id) ACCESSED_BY doctors(id),
+  PRIMARY KEY(ID),
+  FOREIGN KEY (patient_id) OWNED_BY patients(ID),
+  FOREIGN KEY (doctor_id) ACCESSED_BY doctors(ID),
   -- addresses (1)
   ON GET doctor_id ANON (patient_id),
   -- addresses (2)
