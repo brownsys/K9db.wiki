@@ -75,7 +75,6 @@ CTX COMMIT;
 > Query OK, 0 rows affected (0.000 sec)
 ```
 
-
 Note that K9db does not support SQL transaction, and thus does not rollback the effects of a CTX. Instead, it produces an error notifying the developer of the violating statements and affected data, and relies on the developers resolving the issue themselves. Supporting SQL transactions and a more seamless rollback of CTX is a future enhancement.
 
 ```sql
@@ -90,6 +89,16 @@ CTX COMMIT;
 > C-Wrapper: INTERNAL: Orphaned data detected
 > Developers need to restart K9db and issue a delete command removing the orphaned group
 ```
+
+To reduce developer efforts, we provide a mechanism to automatically wrap sessions in compliance transactions. When this mechanism is used, all sessions automatically invoke `CTX START` when they are opened, and `CTX COMMIT` when they are closed. A session corresponds to a single active open connection to K9db. For example, everytime the mariadb client is used to connect to K9db from a different terminal, a new session is created, and the session is closed when the client is shutdown.
+
+This may be suitable for applications where sessions are short lived, e.g. applications that open a new session for every application endpoint. On the other hand, this should not be used when sessions are long lived, e.g. applications that keep a pool of open sessions around and use them to handle any incoming end point, as such sessions may make a large number of updates to the database before closing (and thus committing the transaction), making recovering from a violation a lot harder.
+
+```sql
+-- All sessions will now be wrapped inside a compliance transaction
+SET AUTO_CTX;
+```
+
 ### Files and sharing
 
 Finally, users can upload files and share them with others either via a group or directly. ownCloud's policy gives the original creator of the file sole ownership of it, while only providing access rights to the users the file is shared with. This means that when the original creator requests deletion, the file and all records of it being shared with others are deleted. On the other hand, the file is preserved when some of the users it is shared with request deletion.
