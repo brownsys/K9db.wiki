@@ -48,7 +48,7 @@ CREATE TABLE chat (
 We can insert some data and validate that this indeed works as intended.
 ```sql
 INSERT INTO patients VALUES (1, 'Alice');
-INSERT INTO patients(id, name) VALUES (2, 'Bob');
+INSERT INTO patients VALUES (2, 'Bob');
 
 INSERT INTO doctors VALUES (10, 'Carl');
 INSERT INTO doctors VALUES (20, 'Dracula');
