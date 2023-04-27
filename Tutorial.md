@@ -42,6 +42,8 @@ You can connect to a running K9db server using any MySQL-compatible command line
 mariadb -P10001
 > # now connected to K9db server running at port 10001
 > # you can now feed K9db some SQL commands.
+-- Instructs the server to echo every command to its log before processing it
+SET echo;
 ```
 You can close your connection at any time using `ctrl+d` or `exit`. You can connect to K9db from many clients (e.g. separate terminals) at the same time.
 
