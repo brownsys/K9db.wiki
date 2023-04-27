@@ -134,3 +134,29 @@ INSERT INTO shares VALUES (2, 1, 2, NULL, 1);
 -- Share file 1 with members of group 1.
 INSERT INTO shares VALUES (3, 1, NULL, 1, 1);
 ```
+
+### Alternative policy
+
+An alternative policy may choose to grant ownership rights to all data subjects a file is associated with, either because they are the creator, the file is shared directly with them, or the file is shared with them via a group.
+
+The primary metric for determining whether a policy is reasonable is whether or not it is compliant and reflects the spirit of the application. While this alternative policy may likely be compliant, it may be undesirable for many users, which may feel like they have lost control over their sensitive files.
+
+Furthermore, this policy may be somewhat nonsensical depending on the application logic. For example, if the application only allows the creator to share or revoke the file with others. Then, the original policy of deleting the file when the creator is deleted is most consistent, since the creator is able to revoke the sharing with others anyways.
+
+A secondary factor in deciding policy may be performance and complexity of reasoning about the policy. When using the alternative policy, K9db stores a copy of each row in `files` in the shards of every user the file is shared with. This may introduce undesirable storage overhead, and may slow down some queries that need to modify all these copies.
+
+Nonetheless, K9db can support such a policy, as below.
+```sql
+CREATE TABLE shares (
+  ID INT,
+  creator INT,
+  share_with_user INT,
+  share_with_group INT,
+  file_id INT,
+  PRIMARY KEY (ID),
+  FOREIGN KEY (creator) OWNED_BY users(ID),
+  FOREIGN KEY (share_with_user) OWNED_BY users(ID),
+  FOREIGN KEY (share_with_group) OWNED_BY usergroups(ID),
+  FOREIGN KEY (file_id) OWNS files(ID)
+);
+```
