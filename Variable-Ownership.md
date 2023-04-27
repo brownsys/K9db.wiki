@@ -20,7 +20,8 @@ INSERT INTO users VALUES (2, 'Bob');
 
 In this application, users can create groups, and add or remove others to them. The group itself is simple and only contains an ID and a name.
 ```sql
-CREATE TABLE groups (
+-- groups is an SQL keyword, we use usergroups instead.
+CREATE TABLE usergroups (
   ID INT,
   name TEXT,
   PRIMARY KEY(ID)
@@ -29,7 +30,7 @@ CREATE TABLE groups (
 
 On the other hand, the association of users and groups is a classic many-to-many relationship. In SQL databases, this is often represented using an auxiliary `members` table with two foreign keys, one pointing towards a user, and another pointing towards a group the user is a member of. A user can have multiple rows in this auxiliary table, representing membership in many groups. Similarly, a group may have multiple rows when it has several members.
 
-From a policy perspective, the records of this auxiliary table are owned by the users they correspond to. This is easy to express in K9db using `OWNED_BY`. Additionally, it is often a reasonable policy to consider a group to be co-owned by all its members, so that the group is only deleted when all its members request deletion. However, this policy cannot be represented using only `OWNED_BY` annotations: there is no outgoing foreign key in the `groups` table. Instead, the association is established via an incoming foreign key from the auxiliary `members` table.
+From a policy perspective, the records of this auxiliary table are owned by the users they correspond to. This is easy to express in K9db using `OWNED_BY`. Additionally, it is often a reasonable policy to consider a group to be co-owned by all its members, so that the group is only deleted when all its members request deletion. However, this policy cannot be represented using only `OWNED_BY` annotations: there is no outgoing foreign key in the `usergroups` table. Instead, the association is established via an incoming foreign key from the auxiliary `members` table.
 
 Thus, K9db provides an `OWNS` annotation, which expresses an ownership association in the opposite direction of the foreign key it is applied to. Using `OWNS`, we can now specify the a row in the `members` table owns the group it points to. Since, the row in the `members` table is owned by the user it is associated with, this makes the user also own the target group transitively.
 
@@ -40,20 +41,20 @@ CREATE TABLE members (
   group_id INT,
   PRIMARY KEY(ID),
   FOREIGN KEY (user_id) OWNED_BY users(ID),
-  FOREIGN KEY (group_id) OWNS groups(ID)
+  FOREIGN KEY (group_id) OWNS usergroups(ID)
 );
 ```
 
 ### Compliance transactions
 
-Naturally, applications have to insert data into the `groups` table before they are able to insert corresponding data into the `members` table, due to the referential integrity of the `group_id` foreign key. In fact, K9db actively enforces this integrity and will error out when it is violated.
+Naturally, applications have to insert data into the `usergroups` table before they are able to insert corresponding data into the `members` table, due to the referential integrity of the `group_id` foreign key. In fact, K9db actively enforces this integrity and will error out when it is violated.
 
 However, this results in a scenario where a newly inserted group is (perhaps temporarily) not associated with any users, and thus unowned. While future insertions may indeed introduces some members to that group, we cannot guarantee that these insertions will indeed occur or succeed, in which case the group remains unowned. Leaving data that is supposed to be owned by some data subjects in an orphaned state is problematic: this data cannot be deleted or retrieved via any SAR. In the case where such data contains sensitive information about some users, this violates compliance.
 
 To protect against this, K9db checks that newly inserted data is associated with some users before committing the insert. It also checks that SQL operations, such as `UPDATE` or `DELETE`, do not create orphaned data, K9db will reject a `DELETE` operation against the `members` table that leaves one or more groups with no members (and thus no owners).
 
 ```sql
-INSERT INTO groups VALUES (1, 'group 1');
+INSERT INTO usergroups VALUES (1, 'group 1');
 > Produces a fatal error in the K9db server:
 > C-Wrapper: INTERNAL: Orphaned data created outside of compliance transaction!
 ```
@@ -64,7 +65,7 @@ Developers can temporarily disable this check by using compliance transactions (
 CTX START;
 > Query OK, 0 rows affected (0.000 sec)
 
-INSERT INTO `groups` VALUES (1, 'Group 1');
+INSERT INTO usergroups VALUES (1, 'Group 1');
 > Query OK, 1 row affected (0.008 sec)
 
 INSERT INTO members VALUES (1, 1, 1);
@@ -81,7 +82,7 @@ Note that K9db does not support SQL transaction, and thus does not rollback the 
 CTX START;
 > Query OK, 0 rows affected (0.000 sec)
 
-INSERT INTO `groups` VALUES (2, 'Group 2');
+INSERT INTO usergroups VALUES (2, 'Group 2');
 > Query OK, 1 row affected (0.028 sec)
 
 CTX COMMIT;
@@ -114,7 +115,7 @@ CREATE TABLE shares (
   FOREIGN KEY (creator) OWNED_BY users(ID),
   -- Sharing with a user or a group only gives them access to the file
   FOREIGN KEY (share_with_user) ACCESSED_BY users(ID),
-  FOREIGN KEY (share_with_group) ACCESSED_BY `groups`(ID)
+  FOREIGN KEY (share_with_group) ACCESSED_BY usergroups(ID)
 );
 ```
 
