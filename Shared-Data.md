@@ -1,5 +1,3 @@
-# Shared data
-
 In the previous tutorial, we saw how a simple K9db schema can be annotated to reflect a simple compliance policy, where every piece of data had a clear and explicit singular owner.
 
 However, it is common in web-applications to have some data that corresponds to several data subjects. In such a case, developers need to make a determination about the rights each of these data subjects have to that shared data.
