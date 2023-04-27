@@ -55,9 +55,9 @@ INSERT INTO doctors VALUES (20, 'Dracula');
 
 INSERT INTO chat VALUES (1, 1, 10, 'Msg (1)');
 INSERT INTO chat VALUES (2, 1, 10, 'Msg (2)');
-INSERT INTO chat VALUES (3, 2, 10, 'Msg (1)');
-INSERT INTO chat VALUES (4, 1, 20, 'Msg (5)');
-INSERT INTO chat VALUES (5, 2, 20, 'Msg (6)');
+INSERT INTO chat VALUES (3, 2, 10, 'Msg (3)');
+INSERT INTO chat VALUES (4, 1, 20, 'Msg (4)');
+INSERT INTO chat VALUES (5, 2, 20, 'Msg (5)');
 ```
 
 When Carl requests a copy of his data, he should see the messages he exchanged with the patients. However, these messages should still exist if Carl decides to delete his data and leave the system. On the other hand, if Alice decides to delete her data, all of her messages should be deleted, regardless if it was exchanged with an existing or a deleted-since doctor.
@@ -71,13 +71,13 @@ GDPR GET doctors 10;
 +------+------+
 1 row in set (0.000 sec)
 
-+------+------------+-----------+-----------+
-| id   | patient_id | doctor_id | message   |
-+------+------------+-----------+-----------+
-|    1 |          1 |        10 | Alice (1) |
-|    3 |          2 |        10 | Bob (1)   |
-|    2 |          1 |        10 | Alice (2) |
-+------+------------+-----------+-----------+
++------+------------+-----------+---------+
+| id   | patient_id | doctor_id | message |
++------+------------+-----------+---------+
+|    1 |          1 |        10 | Msg (1) |
+|    3 |          2 |        10 | Msg (3) |
+|    2 |          1 |        10 | Msg (2) |
++------+------------+-----------+---------+
 3 rows in set (0.000 sec)
 ```
 
@@ -87,15 +87,15 @@ GDPR FORGET doctors 10;
 > Query OK, 1 row affected (0.004 sec)
 
 SELECT * FROM chat;
-+------+------------+-----------+-----------+
-| id   | patient_id | doctor_id | message   |
-+------+------------+-----------+-----------+
-|    3 |          2 |        10 | Bob (1)   |
-|    5 |          2 |        20 | Bob (2)   |
-|    1 |          1 |        10 | Alice (1) |
-|    2 |          1 |        10 | Alice (2) |
-|    4 |          1 |        20 | Alice (3) |
-+------+------------+-----------+-----------+
++------+------------+-----------+---------+
+| id   | patient_id | doctor_id | message |
++------+------------+-----------+---------+
+|    5 |          2 |        20 | Msg (5) |
+|    3 |          2 |        10 | Msg (3) |
+|    4 |          1 |        20 | Msg (4) |
+|    2 |          1 |        10 | Msg (2) |
+|    1 |          1 |        10 | Msg (1) |
++------+------------+-----------+---------+
 5 rows in set (0.000 sec)
 ```
 
@@ -108,8 +108,8 @@ SELECT * FROM chat;
 +------+------------+-----------+---------+
 | id   | patient_id | doctor_id | message |
 +------+------------+-----------+---------+
-|    3 |          2 |        10 | Bob (1) |
-|    5 |          2 |        20 | Bob (2) |
+|    5 |          2 |        20 | Msg (5) |
+|    3 |          2 |        10 | Msg (3) |
 +------+------------+-----------+---------+
 2 rows in set (0.000 sec)
 ```
