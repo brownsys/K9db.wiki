@@ -12,6 +12,7 @@ Let's look at an application scenario corresponding to a medical application. Sp
 ### Schema
 
 In this application, we have two kinds of data subjects: users, and doctors. We can express this by creating two data subject tables, one for each kind.
+
 ```sql
 CREATE DATA_SUBJECT TABLE doctors (
   ID int,
