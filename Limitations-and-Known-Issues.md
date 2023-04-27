@@ -11,7 +11,8 @@ Our prototype has several limitations, some of which are in the works:
    foreign keys targeting a non-primary key column.
 4. We do not enforce UNIQUE and NOT NULL constraints.
 5. We have limited support for DATETIME.
-6. We support the basic core of SQL. Using unsupported syntax or features will
+6. We do not support altering the schema after creation, we also do not support dropping tables.
+7. We support the basic core of SQL. Using unsupported syntax or features will
    result in an unsupported error.
 
 Furthermore, we are currently aware of two bugs of significance:
