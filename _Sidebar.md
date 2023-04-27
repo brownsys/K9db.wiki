@@ -5,6 +5,8 @@
   * [Building, Testing, and Running](./Building,-Testing,-and-Running)
   * [Tutorial](./Tutorial)
     * [Basic Operations](./Basic-Operations)
+    * [Shared Data](./Shared-Data)
+    * [Ownership vs Access](./Ownership-vs-Access)
   * [Limitations and Known Issues](./Limitations-and-Known-Issues)
   * [Contributing](https://github.com/brownsys/K9db/blob/master/contributing.md)
 
