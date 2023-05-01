@@ -28,9 +28,9 @@ If using google cloud, you can use our provided google cloud setup script to ins
 2. Clone the repo into some directory `<K9DB_DIR>`.
 3. Execute the setup script: `cd <K9DB_DIR> && ./experiments/scripts/setup.sh`.
 
-Note: whenever you stop/start or restart your google cloud instance, you should re-run the SSD configuration script to ensure SSD is mounted properly: `cd <K9DB_DIR> && ./experiments/scripts/ssd.sh`.
+Note: whenever you stop/start or restart your google cloud instance, you should re-run the SSD configuration script to ensure SSD is mounted properly: `cd <K9DB_DIR> && ./experiments/scripts/setup/ssd.sh`.
 
-If you are using a different setup. You can follow the instructions for installing the requirements and building K9db from the wiki. In addition, you will need to ensure that the various baselines are configured properly. Check out our google cloud script to find these configurations and then adapt them to your setup. In particular, keep an eye for the following configurations (in `experiments/scripts/mariadb.sh`):
+If you are using a different setup. You can follow the instructions for installing the requirements and building K9db from the wiki. In addition, you will need to ensure that the various baselines are configured properly. Check out our google cloud script to find these configurations and then adapt them to your setup. In particular, keep an eye for the following configurations (in `experiments/scripts/setup/mariadb.sh`):
 1. MariaDB is installed correctly with the the MyRocks plugin.
 2. MariaDB has a user `k9db` with password `password` and permissions to create and modify databases.
 3. MariaDB is configured to store the database on the SSD (if using any).
