@@ -23,7 +23,7 @@ By default, the experiment script produces a simple plot with no cuts. The plott
 # After running the experiment script to take measurements.
 cd experiments/scripts/plotting/
 . venv/bin/activate
-python owncloud-comparison.py --paper --cuts="(0,1),(1,10)"
-# Splits the yaxis into two region, the first spanning y=[0, 1], and the second spanning [1, 10].
+python owncloud-comparison.py --paper --cuts="(0,1),(1,13)"
+# Splits the yaxis into two region, the first spanning y=[0, 1], and the second spanning [1, 13].
 # Each region is scaled to use 50% of the area.
 ```
