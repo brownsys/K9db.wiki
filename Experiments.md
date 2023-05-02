@@ -38,7 +38,9 @@ If you are using a different setup. You can follow the instructions for installi
 
 # Running Experiments
 
-We provide end-to-end scripts and instructions for running each experiment below. The scripts are tailored for the google cloud instances we used. You may need to modify them if running on a different setup. Our scripts should work for alternative setups on Ubuntu, provided you adjust setup-dependent parameters appropriately. This is discussed in greater detail in each experiment. You should only run *one experiment at a time* on any given machine/instance.
+We provide end-to-end scripts and instructions for running each experiment below. The scripts are tailored for the google cloud instances we used. You may need to modify them if running on a different setup. This is discussed in greater detail in each experiment. You should only run *one experiment at a time* on any given machine/instance.
+
+Our scripts should work for alternative setups on Ubuntu, provided you adjust setup-dependent parameters appropriately. You may also need to change some of the IPs and paths in the scripts (specifically, the K9db database path).
 
 You can find detailed instructions on how to use these scripts to run the different experiments below:
 * [Lobsters End-to-End experiments](./Lobsters) (figures 8 and 9).
