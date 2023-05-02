@@ -40,8 +40,8 @@ If you are using a different setup. You can follow the instructions for installi
 
 We provide end-to-end scripts and instructions for running each experiment below. The scripts are tailored for the google cloud instances we used. You may need to modify them if running on a different setup. This is discussed in greater detail in each experiment. You should only run *one experiment at a time* on any given machine/instance.
 
-1. End-to-end Lobsters (figure 8): coming soon.
-2. Scaling Lobsters with users (figure 9): coming soon.
-3. Lobsters vote query with Memcached (figure 10): coming soon.
-4. OwnCloud comparison (figure 11): coming soon.
-5. K9db's design drill down (figure 12): coming soon.
+You can find detailed instructions on how to use these scripts to run the different experiments below:
+* [Lobsters End-to-End experiments](./Lobsters) (figures 8 and 9).
+* Lobsters vote query with Memcached (figure 10): coming soon.
+* OwnCloud comparison (figure 11): coming soon.
+* K9db's design drill down (figure 12): coming soon.
