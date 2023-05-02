@@ -44,6 +44,6 @@ Our scripts should work for alternative setups on Ubuntu, provided you adjust se
 
 You can find detailed instructions on how to use these scripts to run the different experiments below:
 * [Lobsters End-to-End experiments](./Lobsters) (figures 8 and 9).
-* Lobsters vote query with Memcached (figure 10): coming soon.
+* [Lobsters voting scenario with Memcached](./Votes) (figure 10).
 * [ownCloud comparison](./ownCloud) (figure 11).
 * K9db's design drill down (figure 12): coming soon.
