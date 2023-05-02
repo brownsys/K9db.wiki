@@ -9,6 +9,7 @@
     * [Ownership vs Access](./Ownership-vs-Access)
     * [Variable Ownership](./Variable-Ownership)
   * [Experiments](./Experiments)
+    * [Lobsters](./Lobsters)
   * [Limitations and Known Issues](./Limitations-and-Known-Issues)
   * [Contributing](https://github.com/brownsys/K9db/blob/master/contributing.md)
 
