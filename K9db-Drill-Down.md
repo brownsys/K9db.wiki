@@ -24,7 +24,7 @@ git checkout origin/drill-down-experiment
 ./experiments/scripts/drilldown.sh
 ```
 
-On our setup, this experiment takes close to 5 hours to finish. Most of this time is spent priming the database for the physical separation experiment. If this takes an unreasonable amount of time on your setup, consider lowering the number of users in our physical separation experiment, which is controlled by the `phys_user` variable in our script, which is set to `1000` by default.
+On our setup, this experiment takes close to two and a half hours to finish. Most of this time is spent priming the database for the physical separation experiment. If this takes an unreasonable amount of time on your setup, consider lowering the number of users in our physical separation experiment, which is controlled by the `phys_user` variable in our script, which is set to `1000` by default.
 
 After the experiment is done, you will find a plot corresponding to figure 12 from our paper in `experiments/scripts/outputs/drilldown/`. The measurement files are available in `experiments/scripts/logs/drilldown`.
 
