@@ -27,3 +27,16 @@ git checkout origin/drill-down-experiment
 On our setup, this experiment takes close to 5 hours to finish. Most of this time is spent priming the database for the physical separation experiment. If this takes an unreasonable amount of time on your setup, consider lowering the number of users in our physical separation experiment, which is controlled by the `phys_user` variable in our script, which is set to `1000` by default.
 
 After the experiment is done, you will find a plot corresponding to figure 12 from our paper in `experiments/scripts/outputs/drilldown/`. The measurement files are available in `experiments/scripts/logs/drilldown`.
+
+The physical separation mode is a lot slower than the rest of the setups, and is likely that it will dominate the plot and make the other bars almost invisible. You can use our plotting script to change the y-axis, and introduce cuts to zoom in on interesting regions of the plot.
+```bash
+cd experiments/scripts/plotting
+. venv/bin/activate
+python drilldown.py --paper --cuts="(0, 1), (1, 7), (7, 39)"
+# Produces a new plot in experiments/scripts/outputs/drilldown/
+# The y-axis in this new plot are split into 3 sections spanning
+# 1/3 of the display space. Each section starts and ends with the
+# --cuts parameter coordinates.
+```
+
+Feel free to change the cuts so that you can distinguish the different bars for each query.
