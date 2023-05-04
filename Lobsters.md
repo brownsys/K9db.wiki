@@ -14,13 +14,9 @@ The harness is controlled by several important parameters:
 
 This experiment runs our lobsters harness and measures the 50th and 95th percentile latencies grouped by endpoint. We configure this experiment to use a `--datascale = 2.59`, which corresponds to 15k users, which is the current size of production lobsters as of Dec 2022.
 
-We chose the request scale to be the largest possible value that the *baseline* can support given our instance hardware resources. For our setup, this is 1000 (or roughly 766 endpoints/sec, or about 10k individual queries/sec). This configuration should be good if using the same google cloud instance type (`n1-standard-16`) we are using for both the database server and the harness instances. If you are running over a different setup, you may need to adjust this factor accordingly.
+We chose the request scale to be the largest possible value that the *baseline* can support given our instance hardware resources. For our setup, this is 1000 (or roughly 766 endpoints/sec, or about 10k individual queries/sec). This configuration should be good if using the same google cloud instance type (`n1-standard-16`) we are using for both the database server and the harness instances. If you are running over a different setup, you may need to adjust this factor accordingly. We describe how to do this at the end of this page.
 
-One way to find the best request scale for your setup is to increase or decrease the request scale, and checking the experiment logs to see the achieved operations per second, and choose the largest data scale such that the generated ops/s matches the target ops/s *for the MariaDB baseline*.
-
-The same request scale should be used for K9db and unencrypted K9db, to ensure an apples-to-apples comparison. In our experience, K9db can usually support a decently larger request scale than the baseline, since it uses caching to handle expensive queries, which reduces the resources it needs to process endpoints.
-
-To run this experiment, you need to make sure you prepare your machines using our [experiments instructions](./Experiments). In the following instructions, we assume that you are using the same google cloud setup we recommend. However, you can follow these instructions for different setups provided you adjust the request scale.
+To run this experiment, you need to run the server script on the server machine and the load generation script on the load generation machine. If you are using only one machine, you can run each in a different terminal.
 
 First, connect to the server machine where the experiment will run the MariaDB and K9db servers, and run our experiment server script.
 ```bash
@@ -36,12 +32,11 @@ Then, connect to the harness / load generation machine, and run our load generat
 cd <K9DB_DIR>
 ./experiments/scripts/lobsters-endpoints-load.sh <ip of server machine>
 # If using Google cloud, use the internal IP
+# If using a single machine, you can use 127.0.0.1
 # Wait until experiment is done. On our setup, this takes roughly 15-20 minutes.
 ```
 
-After the experiment finishes running, you will find the outputs on the load generation machine under `<K9DB_DIR>/experiments/scripts/outputs/lobsters-endpoints/`. Specifically, you will find a pdf file with the plot of the latencies corresponding to figure 8 in the paper, and a txt file with the memory usage numbers corresponding to the memory overhead discussion in section 8.1.1.
-
-The internal logs of the experiment can be found at `<K9DB_DIR>/experiments/scripts/logs/lobsters/`. Specifically, you can find `baseline.out` there, which contains the harness measurements for the run against the MariaDB baseline, including the target and generated ops/sec rates that you can use to find the appropriate request scale for your setup.
+After the experiment finishes running, you will find the outputs on the load generation machine under `<K9DB_DIR>/experiments/scripts/outputs/lobsters-endpoints/`. Specifically, you will find a pdf file with the plot of the latencies corresponding to figure 8 in the paper, and a txt file with the memory usage numbers corresponding to the memory overhead discussion in section 8.1.1. The internal logs containing the different measurements of the experiment can be found in `<K9DB_DIR>/experiments/scripts/logs/lobsters/`.
 
 # Lobsters Scaling (Figure 9)
 
@@ -52,9 +47,11 @@ You can run this experiment using:
 # On server machine
 ./experiments/scripts/lobsters-scale-server.sh
 # Wait until you see K9db running
+
 # On load generation machine
 ./experiments/scripts/lobsters-scale-load.sh <ip of server machine>
 # If using Google cloud, use the internal IP
+# If using a single machine, use 127.0.0.1
 # Wait until experiment is done. On our setup, this takes roughly 90 minutes.
 ```
 
@@ -65,3 +62,70 @@ If you are running on a different setup, you will need to change the request sca
 On alternative setups, the larger data scales may be too aggressive, and result in a very long priming stage (or crashes). You can change the data scale parameters in the server and load generation script as is appropriate for your setup. The script and plotting will automatically adjust to your new parameters.
 
 Infrequently, the run corresponding to the largest data scales may crash during priming. If this occurs, you can change the script to re-run that data scale. You can look at the internal logs to identify if such a crash occur. If you want the plotting script to skip one of the log files, you can rename that file to start with an `_`.
+
+# Choosing The Request Load Parameter
+
+One way to find the best request scale for your setup is to increase or decrease the request scale, and checking the experiment logs to see the achieved operations per second, and choose the largest data scale such that the generated ops/s matches the target ops/s *for the MariaDB baseline*.
+
+The same request scale should be used for K9db and unencrypted K9db, to ensure an apples-to-apples comparison. In our experience, K9db can usually support a decently larger request scale than the baseline, since it uses caching to handle expensive queries, which reduces the resources it needs to process endpoints.
+
+In our experience, the same request scale works for both the endpoints and scaling experiments.
+
+To find the best request scale for your setup. Follow the following steps:
+
+First, ensure that MariaDB is running on the server machine (or the same machine if you are using only one), e.g. using `sudo service mariadb start`.
+
+Second, prime the MariaDB database with the same data scale parameter as our endpoints experiment.
+```bash
+# On load generation machine
+cd <K9DB_DIR>/experiments/lobsters
+bazel run -c opt //:lobsters-harness -- \
+  --runtime 0 --datascale 2.59 --queries pelton \
+  --backend rocks-mariadb --prime --scale_everything \
+  "mysql://k9db:password@<DB_IP>:3306/lobsters"
+# Set <DB_IP> to be the LOCAL IP of the server google cloud instance or
+# 127.0.0.1 if you are running the harness on the same machine
+```
+
+The priming setup takes around 5 minutes on our setup. This only inserts data into the database, it doesn't run any load against it afterwards.
+
+Third, backup the primed database so that you can run multiple loads against without having to re-prime it.
+```bash
+mysqldump -u k9db -ppassword --host=<DB_IP> lobsters > dump.sql
+```
+
+Now, you can run load with different request scales (without having to re-prime the database every-time). After every run, the harness will display the target number of endpoints per second that it is required to reach to meet the request scale parameter, and the actual number of endpoints per second that the server was able to process. If the request scale is too aggressive for your setup, the generated ops/second will be significantly lower than the target. Thus, you can start with --reqscale 1000, and then decrease that if needed until you find the maximum load with which the setup can keep up with the target.
+
+```bash
+# Run load with some request scale.
+bazel run -c opt //:lobsters-harness -- \
+  --runtime 30 --datascale 2.59 --reqscale <REQ_SCALE> --queries pelton \
+  --backend rocks-mariadb --scale_everything \
+  "mysql://k9db:password@<DB_IP>:3306/lobsters"
+
+# Reload primed database backup
+mariadb -u k9db -ppassword --host=<DB_IP> lobsters < dump.sql
+
+# You can repeat these two steps to run loads with a different request scales.
+```
+
+For example, on a local machine, I first run a load with request scale = 1000, which turns out to be too aggressive
+```
+# target ops/s: 766.67
+# generated ops/s: 304.24
+# dropped requests: 0
+```
+
+Then, I run it for request scale = 100, which my local machine can keep up with.
+```
+# target ops/s: 76.67
+# generated ops/s: 74.33
+# dropped requests: 0
+```
+
+I make additional runs bisecting the request scale until I find request scale = 500 to be the largest request scale that my local machine can keep up with. Thus, on my local machine, I need to modify the lobsters endpoints and scale load generation scripts to use `RS=500`.
+```
+# target ops/s: 383.33
+# generated ops/s: 382.94
+# dropped requests: 0
+```
