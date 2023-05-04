@@ -21,19 +21,26 @@ It is possible to run our experiments on a different setup, either using a diffe
 
 You can use our Docker container to avoid having to configure these machines manually. Alternatively, you can install the dependencies and configure everything yourself by manually following the applicable steps inside our Google cloud setup script at `<K9DB_DIR>/experiments/scripts/setup.sh`.
 
-In particular, keep an eye for the following configurations (in `<K9DB_DIR>/experiments/scripts/setup/mariadb.sh`):
+After setting up the machine yourself or using the docker container, make sure MariaDB is configured correctly (in `<K9DB_DIR>/experiments/scripts/setup/mariadb.sh`):
 1. MariaDB is installed correctly with the the MyRocks plugin. This is the baseline we use in most of our experiments.
 2. MariaDB has a user `k9db` with password `password` and full permissions to create and modify databases.
 3. MariaDB is configured to store the database on the SSD (if you are using any).
 4. MariaDB is configured to listen on a proper external network interface, with its port properly exposed, in case you are running the Lobsters load generation harness on a different machine. This is not applicable if you are running everything on one machine.
 
-__Interpreting Results:__ You must take these factors into consideration when interpreting the results of the experiments using a different setup:
+In addition, you will need to install the dependencies for our plotting scripts yourself. In our Docker container, you can do this simply by running the provided script
+```bash
+./experiments/scripts/setup/plotting.sh
+```
 
-1. K9db and MariaDB are both highly sensitive to disk speed. If your setup does not use an NVME SSD, the absolute numbers in the experiments results will be slower than our results. Baselines and components that do in-memory caching will not be affected by this, so the gap between, say the MariaDB and MariaDB+Memcached baselines will be larger. The effects of a slower disk on K9db will be a mixed bag, as K9db uses in memory caching to accelerate expensive queries, but not simple ones nor writes.
+# Interpreting Results
 
-2. Similarly, the exact proportions shown in figure 12 also depend on the setup. In particular, a slower disk may amplify the speedup introduced by the different measured K9db optimizations, e.g. the in-memory cache will be more effective relatively when it is caching a slower disk.
+You must take these factors into consideration when interpreting the results of the experiments using a setup different from ours.
 
-3. Our lobsters experiment uses an open-loop multi threaded harness. An important configuration parameter is the request load, which controls how many parallel requests are issued by this harness per second (as a multiplier of Lobsters' actual load). When running on slower machines, slower disks, or slower network, our configuration may be too aggressive and exceed the available resources. Thus, you may need to experiment a bit to find the optimal request load. We provide more instructions about this in the Lobsters experiment page.
+K9db and MariaDB are both highly sensitive to disk speed. If your setup does not use an NVME SSD, the absolute numbers in the experiments results will be slower than our results. Baselines and components that do in-memory caching will not be affected by this, so the gap between, say the MariaDB and MariaDB+Memcached baselines will be larger. The effects of a slower disk on K9db will be a mixed bag, as K9db uses in memory caching to accelerate expensive queries, but not simple ones nor writes.
+
+Similarly, the exact proportions shown in figure 12 also depend on the setup. In particular, a slower disk may amplify the speedup introduced by the different measured K9db optimizations, e.g. the in-memory cache will be more effective relatively when it is caching a slower disk.
+
+Our lobsters experiment uses an open-loop multi threaded harness. An important configuration parameter is the request load, which controls how many parallel requests are issued by this harness per second (as a multiplier of Lobsters' actual load). When running on slower machines, slower disks, or slower network, our configuration may be too aggressive and exceed the available resources. Thus, you may need to experiment a bit to find the optimal request load. We provide more instructions about this in the Lobsters experiment page.
 
 Overall, the general trends shown in our results should remain when run on different setups with reasonable configurations, but the exact numbers and proportions may differ. Please exercise your judgment while interpreting these differences on different setups.
 
