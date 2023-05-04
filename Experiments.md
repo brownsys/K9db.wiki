@@ -46,4 +46,4 @@ You can find detailed instructions on how to use these scripts to run the differ
 * [Lobsters End-to-End experiments](./Lobsters) (figures 8 and 9).
 * [Lobsters voting scenario with Memcached](./Votes) (figure 10).
 * [ownCloud comparison](./ownCloud) (figure 11).
-* [K9db's design drill down](./(./K9db-Drill-Down) (figure 12).
+* [K9db's design drill down](./K9db-Drill-Down) (figure 12).
