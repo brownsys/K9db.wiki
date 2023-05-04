@@ -12,6 +12,7 @@
     * [Lobsters](./Lobsters)
     * [Votes](./Votes)
     * [ownCloud](./ownCloud)
+    * [K9db Drill Down](./K9db-Drill-Down)
   * [Limitations and Known Issues](./Limitations-and-Known-Issues)
   * [Contributing](https://github.com/brownsys/K9db/blob/master/contributing.md)
 
