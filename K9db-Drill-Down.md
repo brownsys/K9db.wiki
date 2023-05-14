@@ -20,6 +20,7 @@ Before running this experiment, please make sure you ran our [ownCloud compariso
 
 Then, switch to the experiment branch, and run our experiment
 ```bash
+git fetch origin
 git checkout origin/drill-down-experiment
 ./experiments/scripts/drilldown.sh
 ```
