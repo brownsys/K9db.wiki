@@ -8,6 +8,7 @@
     * [Shared Data](./Shared-Data)
     * [Ownership vs Access](./Ownership-vs-Access)
     * [Variable Ownership](./Variable-Ownership)
+    * [Deeper Dive Into Schema Annotations](./Deeper-Dive-Into-Schema-Annotations)
   * [Experiments](./Experiments)
     * [Lobsters](./Lobsters)
     * [Votes](./Votes)
