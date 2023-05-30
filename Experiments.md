@@ -57,7 +57,7 @@ We provide end-to-end scripts and instructions for running each experiment below
 You should only run *one experiment at a time* on any given machine/instance.
 
 You can find detailed instructions on how to use these scripts to run the different experiments below:
-* [Lobsters End-to-End experiments](./Lobsters) (figures 8 and 9).
-* [Lobsters voting scenario with Memcached](./Votes) (figure 10).
-* [ownCloud comparison](./ownCloud) (figure 11).
-* [K9db's design drill down](./K9db-Drill-Down) (figure 12).
+* [Lobsters End-to-End experiments](./Lobsters/38d138b4773060f820f7a46183a624520dfdf1cf) (figures 8 and 9).
+* [Lobsters voting scenario with Memcached](./Votes/38d138b4773060f820f7a46183a624520dfdf1cf) (figure 10).
+* [ownCloud comparison](./ownCloud/38d138b4773060f820f7a46183a624520dfdf1cf) (figure 11).
+* [K9db's design drill down](./K9db-Drill-Down/38d138b4773060f820f7a46183a624520dfdf1cf) (figure 12).
