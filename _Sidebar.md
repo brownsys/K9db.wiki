@@ -9,7 +9,7 @@
     * [Ownership vs Access](./Ownership-vs-Access)
     * [Variable Ownership](./Variable-Ownership)
     * [Deeper Dive Into Schema Annotations](./Deeper-Dive-Into-Schema-Annotations)
-  * [Experiments](./Experiments/38d138b4773060f820f7a46183a624520dfdf1cf)
+  * [Experiments](https://github.com/brownsys/K9db/wiki/Experiments/e6cd0e635fa774e200591d88be2212c34261462e)
     * [Lobsters](https://github.com/brownsys/K9db/wiki/Lobsters/38d138b4773060f820f7a46183a624520dfdf1cf)
     * [Votes](https://github.com/brownsys/K9db/wiki/Votes/38d138b4773060f820f7a46183a624520dfdf1cf)
     * [ownCloud](https://github.com/brownsys/K9db/wiki/ownCloud/38d138b4773060f820f7a46183a624520dfdf1cf)
