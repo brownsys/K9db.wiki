@@ -8,9 +8,11 @@ Core requirements:
 3. rustc and cargo 1.56.0.
 4. bazel-4.0.0 [https://docs.bazel.build/versions/4.0.0/install.html](https://docs.bazel.build/versions/4.0.0/install.html).
 5. libffi-dev, libssl-dev, zlib1g-dev, libncurses5-dev.
-6. cargo-raze (e.g. cargo install cargo-raze).
+6. cargo-raze (see below)
 7. A MySQL command line client to connect and interact with k9db after running it.
    We recommend using `mariadb-client-10.6`.
+
+_cargo-raze_ is deprecated and no longer maintained, and one of its dependencies got yanked. You'll need to install my fork which has the dependency issue fixed (https://github.com/KinanBab/cargo-raze). Clone the repo, then go to the impl/ directory, and run `cargo install --locked --path .`.
 
 After installing these requirements, ensure that they are the default binaries
 on your system.
