@@ -4,7 +4,7 @@ If using the docker container, open a terminal inside it and navigate to
 You can build K9db using bazel.
 ```bash
 # This may take anywhere from 5-50 minutes, depending on your system.
-bazel build :k9db
+bazel build :k9db # --config opt for optimized mode
 ```
 
 To run all tests, run `bazel test ...`
@@ -12,7 +12,7 @@ To run all tests, run `bazel test ...`
 K9db's main entry point is its mysql proxy, which acts as a MySQL server.
 You can run this using:
 ```bash
-bazel run :k9db --config opt
+bazel run :k9db # --config opt for optimized mode
 ```
 
 You can pass multiple command line flags to K9db to configure it.
