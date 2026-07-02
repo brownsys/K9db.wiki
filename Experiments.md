@@ -17,11 +17,17 @@ Note: whenever you stop/start or restart your google cloud instance, you should 
 
 ## Using our docker container
 
-You can run our experiments using our docker container on a local machine or a cloud setup. The docker container includes all the required dependencies and configurations to be able to run the experiments locally. However, you may need to modify two configurations to ensure the experiments run in the most optimal way on your machine:
+You can run our experiments using our dev docker container (`Dockerfile.dev`, see [Using Docker](https://github.com/brownsys/K9db/wiki/Requirements%3A-Using-Docker)) on a local machine or a cloud setup. The dev docker container includes all the required dependencies and configurations to be able to run the experiments locally. However, you may need to modify two configurations to ensure the experiments run in the most optimal way on your machine:
 
 1. If you have both a regular HDD and an SSD, make sure that the docker container is stored on the SSD, or mount some directory on the SSD into the container, and configure mariadb and K9db to store data in that directory, by changing the `datadir` parameter in `/etc/mysql/mariadb.cnf`, and changing the K9db database path inside each experiment script. **If your system only has an SSD or only has an HDD this is not applicable.**
 
 2. If you are running the experiments in a cloud environment with the load generation instance separate from the server instance, make sure that ports `3306` and `10001` are exposed properly from the docker container, and that K9db and MariaDB both listen to incoming connection via the correct network interface. You can change the K9db interface by modifying each experiment script, and you can change the mariadb network interface by changing the `bind-address` configuration in `/etc/mysql/mariadb.conf.d/50-server.cnf`. **This is not applicable if you are running the load generation and database server on the same machine.**
+
+Before running the experiments, you need to create the python virtual environment used by our plotting scripts *once*, inside the container:
+```bash
+cd /home/k9db/experiments/scripts/plotting
+python3 -m venv venv && . venv/bin/activate && pip install -r requirements.txt && deactivate
+```
 
 
 ## Other Setups

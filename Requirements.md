@@ -7,7 +7,10 @@ git submodule update
 
 After cloning, you have multiple options for building
 and running K9DB:
-1. By using our provided docker container (recommended for trying out K9db).
+1. By using our provided docker containers: `Dockerfile.release` packages a
+   ready-to-run K9db server (recommended for trying out K9db), while
+   `Dockerfile.dev` is for building K9db from source, running tests, and
+   running experiments.
 2. By installing the requirements and building K9db yourself.
 3. By using our provided scripts if you are running on google cloud (recommend
    if you are trying to reproduce the results from our paper). Consult the

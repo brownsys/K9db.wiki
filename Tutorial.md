@@ -27,6 +27,16 @@ bazel run :k9db -- --help
 bazel run :k9db -- --hostname=127.0.0.1:10005 --db_name=test_db
 ```
 
+Alternatively, you can run a pre-built K9db server using the release docker
+image, without building anything yourself:
+```bash
+docker build -f Dockerfile.release -t k9db .
+docker run -d --name k9db -p 10001:10001 -v k9db-data:/var/lib/k9db k9db
+```
+Here, the database is stored in the `k9db-data` docker volume and persists
+across containers. To start from scratch, remove the volume
+(`docker volume rm k9db-data`) instead of deleting `/tmp/k9db_<db_name>`.
+
 # Stopping a K9db server
 
 You can stop a foreground running K9db server at any time using `ctrl-c`. K9db server will try to shutdown cleanly when possible: it will wait for all open sessions to close and for all pending operations to commit before shutting down.
