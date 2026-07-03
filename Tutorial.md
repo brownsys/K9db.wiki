@@ -83,7 +83,7 @@ You can use any mysql connector/driver to connect to K9db from your applications
 [`org.mariadb.jdbc:mariadb-java-client`](https://mvnrepository.com/artifact/org.mariadb.jdbc/mariadb-java-client/2.5.4),
 and [`mysql_async`](https://crates.io/crates/mysql_async/0.23.0) respectively.
 
-When specifying the connection string, you can set the username, password, and database to any values, as K9db ignores those and instead uses the database name it was started with from the command line. Use server side prepared statements to make the most of K9db's integrated cache. We do not currently support SSL connections.
+When specifying the connection string, you can set the username, password, and database to any values, as K9db ignores those and instead uses the database name it was started with from the command line. Use server side prepared statements to make the most of K9db's integrated cache. We do not currently support SSL connections. The same authentication caveat as above applies: the connector must support `mysql_native_password` (MariaDB connectors do; MySQL connectors version 9 and later do not).
 
 You can find an example of this in `examples/PreparedStatements.java` and `experiments/ownCloud/src/db.rs`.
 
