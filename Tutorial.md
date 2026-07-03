@@ -47,7 +47,21 @@ Whenever K9db is started, it will look at the database path and name to identify
 
 # Connecting to K9db server from the command line
 
-You can connect to a running K9db server using any MySQL-compatible command line client. We recommend using MariaDB's client, which comes in our provided Docker container. After you run a K9db server as above, *open a new terminal* and connect to the server as below.
+You can connect to a running K9db server using a MySQL-compatible command line client. We recommend using MariaDB's client, which comes in our provided Docker container.
+
+Note: MySQL clients version 9 and later can *not* connect to K9db: they
+removed the `mysql_native_password` authentication plugin, which is the only
+one K9db's proxy supports (connections fail with `Cannot run backend via
+MySqlIntermediary` in the K9db log). Use a MariaDB client (e.g.
+`apt-get install mariadb-client`, or `brew install mariadb` on Macs) or a
+MySQL client older than 9. If your client complains about SSL, pass
+`--skip-ssl`, as K9db does not support SSL connections. If you do not want to
+install a client, you can use a dockerized one:
+```bash
+docker run --rm -it mariadb:10.11 mariadb -h host.docker.internal -P 10001 --skip-ssl
+```
+
+After you run a K9db server as above, *open a new terminal* and connect to the server as below.
 ```bash
 mariadb -P10001
 > # now connected to K9db server running at port 10001

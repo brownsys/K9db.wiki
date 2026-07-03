@@ -1,9 +1,17 @@
-You will need to install Docker on your machine. The repository provides two
-Docker images:
+You will need to install Docker on your machine. The repository provides the
+following Docker images:
 1. A **release** image (`Dockerfile.release`): a small self-contained image
-   with a pre-built K9db server. Use this to try out or run K9db.
+   with a pre-built K9db server. Use this to try out or run K9db. The image
+   is multi-arch: it builds natively on both x86_64 and arm64 (e.g. Apple
+   Silicon Macs) hosts.
 2. A **dev** image (`Dockerfile.dev`): a development environment for building
-   K9db from source, running tests, and running the experiments.
+   K9db from source, running tests, and running the experiments. This image
+   is x86_64-only.
+3. An **arm64 dev** image (`Dockerfile.dev.arm64`): a lightweight development
+   environment for arm64 machines (e.g. Apple Silicon Macs) for building K9db
+   from source, running tests, and re-vendoring the rust dependencies. It
+   does not include the experiments pipeline (mariadb baselines, memcached,
+   and plotting).
 
 # Release image: running K9db
 
@@ -62,3 +70,23 @@ You can stop the container and restart it as you wish using:
 docker stop k9db-dev
 docker start k9db-dev
 ```
+
+# Arm64 dev image: developing on Apple Silicon Macs
+
+On arm64 machines, use `Dockerfile.dev.arm64` instead of `Dockerfile.dev`.
+The repo is bind-mounted the same way, but the image starts a plain shell
+(there is no mariadb server inside, so no port 3306):
+```bash
+cd <K9DB_DIR>  # navigate to repo root directory
+docker build --platform linux/arm64 -f Dockerfile.dev.arm64 -t k9db/dev-arm64 .
+docker run --platform linux/arm64 --mount type=bind,source=$(pwd),target=/home/k9db --name k9db-dev -d -it -p 10001:10001 k9db/dev-arm64
+docker exec -it k9db-dev /bin/bash
+$ # now you are inside the container
+$ cd /home/k9db
+$ bazel build :k9db  # build K9db (see Building, Testing, and Running)
+```
+
+The explicit `--platform linux/arm64` guards against configurations that
+default to x86_64 emulation (e.g. a `DOCKER_DEFAULT_PLATFORM=linux/amd64`
+environment variable): K9db does not build under emulation, so the container
+must run natively.

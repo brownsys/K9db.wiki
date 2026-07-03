@@ -5,12 +5,17 @@ also work.
 
 Core requirements:
 1. GCC-11 (e.g. `apt-get install gcc-11 g++-11`).
-2. openjdk-11 (e.g. `apt-get install openjdk-11-jdk`).
-3. bazel-4.0.0 [https://docs.bazel.build/versions/4.0.0/install.html](https://docs.bazel.build/versions/4.0.0/install.html).
-4. git, python3, python3-dev, and the following development libraries:
+2. Clang (e.g. `apt-get install clang`). On arm64 machines, libsodium's
+   hardware-accelerated encryption only builds with clang; on x86_64 it is
+   not used.
+3. openjdk-11 (e.g. `apt-get install openjdk-11-jdk`).
+4. bazel-4.0.0 [https://docs.bazel.build/versions/4.0.0/install.html](https://docs.bazel.build/versions/4.0.0/install.html)
+   (on arm64, no installer script is published: download the standalone
+   `bazel-4.0.0-linux-arm64` binary from the bazel releases page instead).
+5. git, python3, python3-dev, and the following development libraries:
    libssl-dev, zlib1g-dev, libbz2-dev, liblzma-dev, libffi-dev, libclang-dev,
    libevent-dev, libsnappy-dev.
-5. A MySQL command line client to connect and interact with k9db after running
+6. A MySQL command line client to connect and interact with k9db after running
    it. We recommend using `mariadb-client`.
 
 After installing these requirements, ensure that they are the default binaries
@@ -29,7 +34,8 @@ The following are not required to build or run K9DB. But they may be required
 to run some of our experiments from the paper including the baselines.
 1. rustc and cargo (e.g. via [rustup](https://rustup.rs), we use
    `nightly-2023-12-06`), used by the experiment load harnesses.
-2. MariaDB server with MyRocks (`mariadb-server-10.6` `mariadb-plugin-rocksdb`).
+2. MariaDB server with MyRocks (`mariadb-server-10.5` `mariadb-plugin-rocksdb`,
+   matching what `Dockerfile.dev` installs).
 3. MariaDB C++ connector (`libmariadb3` `libmariadb-dev`).
 4. flex, bison, libevent-dev.
 
