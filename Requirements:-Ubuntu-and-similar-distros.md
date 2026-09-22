@@ -26,7 +26,7 @@ automatically downloads the rust toolchain it needs, and the bazel BUILD files
 for the rust (cargo) dependencies are generated with cargo-raze and vendored
 (checked in) under `**/cargo/`. You do need rust to run some of the experiment
 harnesses, and to re-vendor the rust dependencies if you change them (see
-below).
+[Building, Testing, and Running](https://github.com/brownsys/K9db/wiki/Building,-Testing,-and-Running)).
 
 ## Experiment requirements
 
@@ -36,8 +36,16 @@ to run some of our experiments from the paper including the baselines.
    `nightly-2023-12-06`), used by the experiment load harnesses.
 2. MariaDB server with MyRocks (`mariadb-server-10.5` `mariadb-plugin-rocksdb`,
    matching what `Dockerfile.dev` installs).
-3. MariaDB C++ connector (`libmariadb3` `libmariadb-dev`).
+3. memcached (`memcached`), used as a baseline by the votes and ownCloud
+   experiments, and netcat (`netcat-openbsd`), which the experiment scripts use
+   to read memcached's statistics.
 4. flex, bison, libevent-dev.
+5. For plotting the results: `python3-pip` and `python3-venv` (our plotting
+   scripts run inside a python virtual environment that you create yourself,
+   see [Experiments](https://github.com/brownsys/K9db/wiki/Experiments)), and a
+   LaTeX installation for rendering the figures: `texlive-latex-base`,
+   `texlive-latex-extra`, `texlive-fonts-recommended`, `texlive-fonts-extra`,
+   `dvipng`, `cm-super`.
 
 After installing MariaDB server, you will need to configure it once to load
 the MyRocks extension (this matches what `experiments/scripts/setup/mariadb.sh`
@@ -49,20 +57,4 @@ mariadb -u root
 > GRANT ALL PRIVILEGES ON *.* TO 'k9db'@'%' IDENTIFIED BY 'password';
 > FLUSH PRIVILEGES;
 > INSTALL SONAME 'ha_rocksdb';
-```
-
-## Re-vendoring rust dependencies
-
-You only need this if you change rust dependencies (any of the `Cargo.toml`
-files of the proxy or the experiments).
-
-_cargo-raze_ is deprecated and no longer maintained, and one of its
-dependencies got yanked. You'll need to install my fork which has the
-dependency issue fixed (https://github.com/KinanBab/cargo-raze). You will need
-rust (see above) and `pkg-config`. Clone the repo, then go to the impl/
-directory, and run `cargo install --locked --path .`.
-
-Then, regenerate the vendored BUILD files and commit the changes:
-```bash
-cd <K9DB_DIR> && ./vendor-rust.sh
 ```

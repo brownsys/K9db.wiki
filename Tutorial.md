@@ -2,11 +2,38 @@ K9db provides a MySQL-like interface to developers and applications to interact 
 
 Many common SQL operations and queries should with K9db without much modification. However, you are required to add annotations to the schema to reflect application-specific information about the relationships between data and users and the application's compliance policy. K9db also introduces additional SQL-like commands helpful for compliance.
 
-# Starting a K9db server
+# Running K9db: using the release docker image
 
-You can start a K9db server by navigating to this repo's root directory and running the following command.
+The quickest way to get a K9db server running is the pre-built release image
+(see [Using Docker](https://github.com/brownsys/K9db/wiki/Requirements%3A-Using-Docker)):
 ```bash
-bazel run :k9db
+docker pull kinanbab/k9db:latest
+docker run -d --name k9db -p 10001:10001 -v k9db-data:/var/lib/k9db kinanbab/k9db:latest
+```
+
+The server listens on port 10001, which the command above publishes on your
+host, so you can connect to it as described below.
+
+To stop the server, stop the container. K9db shuts down cleanly, and the next
+`docker start` reloads the database as it was:
+```bash
+docker stop k9db
+docker start k9db
+```
+
+The database lives in the `k9db-data` docker volume and persists across
+containers, so removing the container is not enough to reset it. To start from
+a fresh, empty database, remove the volume as well:
+```bash
+docker stop k9db && docker rm k9db && docker volume rm k9db-data
+```
+
+# Running K9db: using the dev docker image or a bare metal installation
+
+If you built K9db from source (inside the dev docker container, or on a bare
+metal installation), start the server with bazel from the repo root:
+```bash
+bazel run :k9db  # --config=opt for optimized mode
 ```
 
 By default, K9db's server will listen over port 10001 and hostname 127.0.0.1. Unlike MySQL, every instance of K9db only manages a single database. If you want to have multiple databases, you will need to run several instances of K9db server, each at a different port and with a different database name. By default, databases are stored in `/tmp/k9db_<db_name>`.
@@ -27,23 +54,15 @@ bazel run :k9db -- --help
 bazel run :k9db -- --hostname=127.0.0.1:10005 --db_name=test_db
 ```
 
-Alternatively, you can run a pre-built K9db server using the release docker
-image, without building anything yourself:
-```bash
-docker build -f Dockerfile.release -t k9db .
-docker run -d --name k9db -p 10001:10001 -v k9db-data:/var/lib/k9db k9db
-```
-Here, the database is stored in the `k9db-data` docker volume and persists
-across containers. To start from scratch, remove the volume
-(`docker volume rm k9db-data`) instead of deleting `/tmp/k9db_<db_name>`.
-
-# Stopping a K9db server
-
 You can stop a foreground running K9db server at any time using `ctrl-c`. K9db server will try to shutdown cleanly when possible: it will wait for all open sessions to close and for all pending operations to commit before shutting down.
 
 If running in the background, you can use `kill <pid>` to similarly shut the server down.
 
 Whenever K9db is started, it will look at the database path and name to identify if it already exists (due to earlier runs of the server), and will reload the schema and various internal state to pick up where it left of. If you want to start with a fresh database from scratch, you will need to delete the database directory yourself, e.g. `rm -rf /tmp/k9db_<db_name>`.
+
+Note: if you are running inside the dev docker container, make sure the
+container publishes port 10001 (our `docker run` command does) so that you can
+connect to K9db from your host.
 
 # Connecting to K9db server from the command line
 

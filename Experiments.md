@@ -15,7 +15,7 @@ After creating the instances, follow these instructions to set them up.
 
 Note: whenever you stop/start or restart your google cloud instance, you should re-run the SSD configuration script to ensure SSD is mounted properly: `cd <K9DB_DIR> && ./experiments/scripts/setup/ssd.sh`. You should also re-build K9db to ensure bazel has all the needed binaries cached and ready, so that experiments scripts are not delayed: `cd <K9DB_DIR> && ./experiments/scripts/setup/build.sh`.
 
-## Using our docker container
+## Using our dev docker container
 
 You can run our experiments using our dev docker container (`Dockerfile.dev`, see [Using Docker](https://github.com/brownsys/K9db/wiki/Requirements%3A-Using-Docker)) on a local machine or a cloud setup. The dev docker container includes all the required dependencies and configurations to be able to run the experiments locally. However, you may need to modify two configurations to ensure the experiments run in the most optimal way on your machine:
 
@@ -23,11 +23,17 @@ You can run our experiments using our dev docker container (`Dockerfile.dev`, se
 
 2. If you are running the experiments in a cloud environment with the load generation instance separate from the server instance, make sure that ports `3306` and `10001` are exposed properly from the docker container, and that K9db and MariaDB both listen to incoming connection via the correct network interface. You can change the K9db interface by modifying each experiment script, and you can change the mariadb network interface by changing the `bind-address` configuration in `/etc/mysql/mariadb.conf.d/50-server.cnf`. **This is not applicable if you are running the load generation and database server on the same machine.**
 
-Before running the experiments, you need to create the python virtual environment used by our plotting scripts *once*, inside the container:
+**Before running any of the experiments**, you need to create the python
+virtual environment used by our plotting scripts *once*. This is a manual step:
+it is not done for you by the dev docker container, and it is needed on bare
+metal setups too. Run it from the plotting directory (inside the container if
+you are using one, otherwise on your machine):
 ```bash
-cd /home/k9db/experiments/scripts/plotting
+cd <K9DB_DIR>/experiments/scripts/plotting  # /home/k9db/... inside the container
 python3 -m venv venv && . venv/bin/activate && pip install -r requirements.txt && deactivate
 ```
+The experiment scripts activate this virtual environment themselves when they
+plot the results, so the plotting step will fail if you skip this.
 
 
 ## Other Setups
